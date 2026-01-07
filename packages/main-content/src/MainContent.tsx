@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { faro, LogLevel } from '@grafana/faro-web-sdk';
 
 const styles: Record<string, React.CSSProperties> = {
   container: {
@@ -42,6 +43,38 @@ const styles: Record<string, React.CSSProperties> = {
     cursor: 'pointer',
     marginTop: '1rem',
   },
+  buttonError: {
+    backgroundColor: '#dc3545',
+    color: '#fff',
+    border: 'none',
+    borderRadius: '6px',
+    padding: '0.75rem 1.5rem',
+    fontSize: '1rem',
+    cursor: 'pointer',
+    marginTop: '1rem',
+    marginRight: '0.5rem',
+  },
+  buttonEvent: {
+    backgroundColor: '#28a745',
+    color: '#fff',
+    border: 'none',
+    borderRadius: '6px',
+    padding: '0.75rem 1.5rem',
+    fontSize: '1rem',
+    cursor: 'pointer',
+    marginTop: '1rem',
+    marginRight: '0.5rem',
+  },
+  buttonLog: {
+    backgroundColor: '#6c757d',
+    color: '#fff',
+    border: 'none',
+    borderRadius: '6px',
+    padding: '0.75rem 1.5rem',
+    fontSize: '1rem',
+    cursor: 'pointer',
+    marginTop: '1rem',
+  },
   counter: {
     marginTop: '1rem',
     padding: '1rem',
@@ -49,10 +82,45 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: '6px',
     color: '#1a5a96',
   },
+  buttonGroup: {
+    display: 'flex',
+    flexWrap: 'wrap' as const,
+    gap: '0.5rem',
+    marginTop: '1rem',
+  },
 };
 
 export default function MainContent() {
   const [count, setCount] = useState(0);
+
+  const handleTriggerError = () => {
+    try {
+      throw new Error('Test error from main-content micro frontend');
+    } catch (error) {
+      faro.api.pushError(error as Error);
+      console.error('Error pushed to Faro:', error);
+    }
+  };
+
+  const handlePushEvent = () => {
+    faro.api.pushEvent('button_clicked', {
+      component: 'main-content',
+      action: 'test_event',
+      timestamp: new Date().toISOString(),
+    });
+    console.log('Custom event pushed to Faro');
+  };
+
+  const handlePushLog = () => {
+    faro.api.pushLog(['Test log message from main-content micro frontend'], {
+      level: LogLevel.INFO,
+      context: {
+        component: 'MainContent',
+        source: 'micro-frontend',
+      },
+    });
+    console.log('Log pushed to Faro');
+  };
 
   return (
     <div style={styles.container}>
@@ -61,6 +129,33 @@ export default function MainContent() {
         This component is loaded from the <strong>main-content</strong> micro frontend 
         via Module Federation. It runs independently but shares React with the shell.
       </p>
+
+      <div style={styles.card}>
+        <h3 style={styles.cardTitle}>Faro SDK Testing</h3>
+        <p style={styles.cardText}>
+          Use these buttons to test Faro telemetry collection from this micro frontend.
+        </p>
+        <div style={styles.buttonGroup}>
+          <button 
+            style={styles.buttonError}
+            onClick={handleTriggerError}
+          >
+            Trigger Error
+          </button>
+          <button 
+            style={styles.buttonEvent}
+            onClick={handlePushEvent}
+          >
+            Push Event
+          </button>
+          <button 
+            style={styles.buttonLog}
+            onClick={handlePushLog}
+          >
+            Push Log
+          </button>
+        </div>
+      </div>
 
       <div style={styles.card}>
         <h3 style={styles.cardTitle}>Interactive Demo</h3>
