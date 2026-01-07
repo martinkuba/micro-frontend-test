@@ -76,6 +76,16 @@ const styles: Record<string, React.CSSProperties> = {
     cursor: 'pointer',
     marginTop: '1rem',
   },
+  buttonConsole: {
+    backgroundColor: '#17a2b8',
+    color: '#fff',
+    border: 'none',
+    borderRadius: '6px',
+    padding: '0.75rem 1.5rem',
+    fontSize: '1rem',
+    cursor: 'pointer',
+    marginTop: '1rem',
+  },
   counter: {
     marginTop: '1rem',
     padding: '1rem',
@@ -137,6 +147,10 @@ export default function MainContent() {
     // console.log('[main-content] Log pushed to Faro');
   };
 
+  const handleConsoleLog = () => {
+    console.log('[main-content] Test console.log message');
+  };
+
   return (
     <div style={styles.container}>
       <h2 style={styles.title}>Main Content Area</h2>
@@ -168,6 +182,12 @@ export default function MainContent() {
             onClick={handlePushLog}
           >
             Push Log
+          </button>
+          <button 
+            style={styles.buttonConsole}
+            onClick={handleConsoleLog}
+          >
+            Console Log
           </button>
         </div>
       </div>

@@ -23,7 +23,6 @@ export function initFaro(): Faro {
       // Load default web instrumentations (console, errors, web vitals, sessions)
       ...getWebInstrumentations({
         captureConsole: true,
-        captureConsoleDisabledLevels: [], // Capture all levels
       }),
       // Add tracing instrumentation
       new TracingInstrumentation(),

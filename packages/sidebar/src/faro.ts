@@ -22,7 +22,6 @@ export function initFaro(): Faro {
     instrumentations: [
       ...getWebInstrumentations({
         captureConsole: true,
-        captureConsoleDisabledLevels: [],
       }),
       new TracingInstrumentation(),
     ],

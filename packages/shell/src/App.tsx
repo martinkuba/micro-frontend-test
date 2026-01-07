@@ -87,6 +87,15 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: '0.85rem',
     cursor: 'pointer',
   },
+  buttonConsole: {
+    backgroundColor: '#17a2b8',
+    color: '#fff',
+    border: 'none',
+    borderRadius: '4px',
+    padding: '0.5rem 1rem',
+    fontSize: '0.85rem',
+    cursor: 'pointer',
+  },
 };
 
 function LoadingFallback({ name }: { name: string }) {
@@ -158,6 +167,10 @@ export default function App() {
     // console.log('[shell] Log pushed to Faro');
   };
 
+  const handleConsoleLog = () => {
+    console.log('[shell] Test console.log message');
+  };
+
   return (
     <div style={styles.container}>
       <header style={styles.header}>
@@ -172,6 +185,9 @@ export default function App() {
             </button>
             <button style={styles.buttonLog} onClick={handlePushLog}>
               Push Log
+            </button>
+            <button style={styles.buttonConsole} onClick={handleConsoleLog}>
+              Console Log
             </button>
           </div>
         </div>
