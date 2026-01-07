@@ -29,7 +29,7 @@ export function initFaro(): Faro {
     isolate: true, // Create isolated instance for this micro frontend
   });
 
-  console.log('[Faro] Initialized for mfe-test-sidebar');
+  // console.log('[Faro] Initialized for mfe-test-sidebar');
 
   return faro;
 }

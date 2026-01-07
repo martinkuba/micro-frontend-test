@@ -98,7 +98,7 @@ export default function Sidebar() {
       action: 'test_click',
       activeNav: navItems[activeIndex].label,
     });
-    console.log('[sidebar] Event pushed to Faro');
+    // console.log('[sidebar] Event pushed to Faro');
   };
 
   return (

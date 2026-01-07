@@ -1,4 +1,6 @@
 import React, { Suspense } from 'react';
+import { LogLevel } from '@grafana/faro-web-sdk';
+import { getFaro } from './faro';
 
 // Lazy load the remote components via Module Federation
 const MainContent = React.lazy(() => import('mainContent/MainContent'));
@@ -49,6 +51,42 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: '4px',
     color: '#c00',
   },
+  headerContent: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  buttonGroup: {
+    display: 'flex',
+    gap: '0.5rem',
+  },
+  buttonError: {
+    backgroundColor: '#dc3545',
+    color: '#fff',
+    border: 'none',
+    borderRadius: '4px',
+    padding: '0.5rem 1rem',
+    fontSize: '0.85rem',
+    cursor: 'pointer',
+  },
+  buttonEvent: {
+    backgroundColor: '#28a745',
+    color: '#fff',
+    border: 'none',
+    borderRadius: '4px',
+    padding: '0.5rem 1rem',
+    fontSize: '0.85rem',
+    cursor: 'pointer',
+  },
+  buttonLog: {
+    backgroundColor: '#6c757d',
+    color: '#fff',
+    border: 'none',
+    borderRadius: '4px',
+    padding: '0.5rem 1rem',
+    fontSize: '0.85rem',
+    cursor: 'pointer',
+  },
 };
 
 function LoadingFallback({ name }: { name: string }) {
@@ -82,10 +120,61 @@ class ErrorBoundary extends React.Component<
 }
 
 export default function App() {
+  const handleTriggerError = () => {
+    const faro = getFaro();
+    if (!faro) return;
+    
+    try {
+      throw new Error('Test error from shell app');
+    } catch (error) {
+      faro.api.pushError(error as Error);
+      // console.log('[shell] Error pushed to Faro');
+    }
+  };
+
+  const handlePushEvent = () => {
+    const faro = getFaro();
+    if (!faro) return;
+
+    faro.api.pushEvent('button_clicked', {
+      component: 'shell',
+      action: 'test_event',
+      timestamp: new Date().toISOString(),
+    });
+    // console.log('[shell] Custom event pushed to Faro');
+  };
+
+  const handlePushLog = () => {
+    const faro = getFaro();
+    if (!faro) return;
+
+    faro.api.pushLog(['Test log message from shell app'], {
+      level: LogLevel.INFO,
+      context: {
+        component: 'Shell',
+        source: 'host-app',
+      },
+    });
+    // console.log('[shell] Log pushed to Faro');
+  };
+
   return (
     <div style={styles.container}>
       <header style={styles.header}>
-        <h1 style={styles.headerTitle}>Micro Frontend Shell</h1>
+        <div style={styles.headerContent}>
+          <h1 style={styles.headerTitle}>Micro Frontend Shell</h1>
+          <div style={styles.buttonGroup}>
+            <button style={styles.buttonError} onClick={handleTriggerError}>
+              Trigger Error
+            </button>
+            <button style={styles.buttonEvent} onClick={handlePushEvent}>
+              Push Event
+            </button>
+            <button style={styles.buttonLog} onClick={handlePushLog}>
+              Push Log
+            </button>
+          </div>
+        </div>
       </header>
       
       <main style={styles.main}>

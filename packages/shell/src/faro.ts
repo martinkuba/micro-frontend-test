@@ -34,7 +34,7 @@ export function initFaro(): Faro {
   });
 
   // Log that Faro has been initialized
-  console.log('[Faro] Initialized for micro-frontend-shell');
+  // console.log('[Faro] Initialized for micro-frontend-shell');
 
   return faro;
 }
