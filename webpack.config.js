@@ -5,7 +5,8 @@ const { ModuleFederationPlugin } = require('webpack').container;
 const sharedDependencies = {
   react: { singleton: true, requiredVersion: '^18.2.0' },
   'react-dom': { singleton: true, requiredVersion: '^18.2.0' },
-  '@grafana/faro-web-sdk': { singleton: true, requiredVersion: '^1.10.0' },
+  // '@grafana/faro-web-sdk': { singleton: true, requiredVersion: '^1.10.0' },
+  // Note: @grafana/faro-web-sdk is NOT shared so each micro frontend can have its own instance
 };
 
 module.exports = [

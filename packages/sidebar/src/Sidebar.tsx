@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { initFaro, getFaro } from './faro';
 
 const styles: Record<string, React.CSSProperties> = {
   container: {
@@ -60,6 +61,17 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: '0.9rem',
     color: '#333',
   },
+  testButton: {
+    backgroundColor: '#6f42c1',
+    color: '#fff',
+    border: 'none',
+    borderRadius: '4px',
+    padding: '0.5rem 1rem',
+    fontSize: '0.85rem',
+    cursor: 'pointer',
+    marginTop: '0.5rem',
+    width: '100%',
+  },
 };
 
 const navItems = [
@@ -71,6 +83,23 @@ const navItems = [
 
 export default function Sidebar() {
   const [activeIndex, setActiveIndex] = React.useState(0);
+
+  // Initialize Faro for this micro frontend
+  useEffect(() => {
+    initFaro();
+  }, []);
+
+  const handleTestFaro = () => {
+    const faro = getFaro();
+    if (!faro) return;
+
+    faro.api.pushEvent('sidebar_action', {
+      component: 'sidebar',
+      action: 'test_click',
+      activeNav: navItems[activeIndex].label,
+    });
+    console.log('[sidebar] Event pushed to Faro');
+  };
 
   return (
     <div style={styles.container}>
@@ -103,12 +132,26 @@ export default function Sidebar() {
         </ul>
       </div>
 
+      <div style={styles.section}>
+        <h3 style={styles.title}>Faro Test</h3>
+        <button
+          style={styles.testButton}
+          onClick={handleTestFaro}
+        >
+          Send Sidebar Event
+        </button>
+      </div>
+
       <div>
         <h3 style={styles.title}>Micro Frontend Info</h3>
         <div style={styles.infoBox}>
           <div style={{ marginBottom: '0.75rem' }}>
             <div style={styles.infoLabel}>Source</div>
             <div style={styles.infoValue}>sidebar/remoteEntry.js</div>
+          </div>
+          <div style={{ marginBottom: '0.75rem' }}>
+            <div style={styles.infoLabel}>Faro App</div>
+            <div style={styles.infoValue}>mfe-test-sidebar</div>
           </div>
           <div>
             <div style={styles.infoLabel}>Status</div>

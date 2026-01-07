@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { faro, LogLevel } from '@grafana/faro-web-sdk';
+import React, { useState, useEffect } from 'react';
+import { LogLevel } from '@grafana/faro-web-sdk';
+import { initFaro, getFaro } from './faro';
 
 const styles: Record<string, React.CSSProperties> = {
   container: {
@@ -93,25 +94,39 @@ const styles: Record<string, React.CSSProperties> = {
 export default function MainContent() {
   const [count, setCount] = useState(0);
 
+  // Initialize Faro for this micro frontend
+  useEffect(() => {
+    initFaro();
+  }, []);
+
   const handleTriggerError = () => {
+    const faro = getFaro();
+    if (!faro) return;
+    
     try {
       throw new Error('Test error from main-content micro frontend');
     } catch (error) {
       faro.api.pushError(error as Error);
-      console.error('Error pushed to Faro:', error);
+      // console.error('[main-content] Error pushed to Faro:', error);
     }
   };
 
   const handlePushEvent = () => {
+    const faro = getFaro();
+    if (!faro) return;
+
     faro.api.pushEvent('button_clicked', {
       component: 'main-content',
       action: 'test_event',
       timestamp: new Date().toISOString(),
     });
-    console.log('Custom event pushed to Faro');
+    // console.log('[main-content] Custom event pushed to Faro');
   };
 
   const handlePushLog = () => {
+    const faro = getFaro();
+    if (!faro) return;
+
     faro.api.pushLog(['Test log message from main-content micro frontend'], {
       level: LogLevel.INFO,
       context: {
@@ -119,7 +134,7 @@ export default function MainContent() {
         source: 'micro-frontend',
       },
     });
-    console.log('Log pushed to Faro');
+    // console.log('[main-content] Log pushed to Faro');
   };
 
   return (
