@@ -33,7 +33,7 @@ module.exports = {
       name: 'shell',
       remotes: {
         mainContent: 'mainContent@http://localhost:3001/remoteEntry.js',
-        sidebar: 'sidebar@http://localhost:3002/remoteEntry.js',
+        // sidebar: 'sidebar@http://localhost:3002/remoteEntry.js',
       },
       shared: {
         react: { singleton: true, requiredVersion: '^18.2.0' },

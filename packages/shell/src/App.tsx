@@ -4,7 +4,7 @@ import { getFaro } from './faro';
 
 // Lazy load the remote components via Module Federation
 const MainContent = React.lazy(() => import('mainContent/MainContent'));
-const Sidebar = React.lazy(() => import('sidebar/Sidebar'));
+// const Sidebar = React.lazy(() => import('sidebar/Sidebar'));
 
 const styles: Record<string, React.CSSProperties> = {
   container: {
@@ -202,6 +202,7 @@ export default function App() {
           </ErrorBoundary>
         </section>
         
+        {/* Sidebar hidden for now
         <aside style={styles.sidebar}>
           <ErrorBoundary name="Sidebar">
             <Suspense fallback={<LoadingFallback name="Sidebar" />}>
@@ -209,6 +210,7 @@ export default function App() {
             </Suspense>
           </ErrorBoundary>
         </aside>
+        */}
       </main>
     </div>
   );

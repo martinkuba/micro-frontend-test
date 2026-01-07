@@ -4,7 +4,7 @@
   "description": "Micro frontend test application using Webpack Module Federation",
   "private": true,
   "scripts": {
-    "start": "concurrently \"npm run start:main-content\" \"npm run start:sidebar\" \"npm run start:shell\"",
+    "start": "concurrently \"npm run start:main-content\" \"npm run start:shell\"",
     "start:shell": "npm start --workspace=packages/shell",
     "start:main-content": "npm start --workspace=packages/main-content",
     "start:sidebar": "npm start --workspace=packages/sidebar",
