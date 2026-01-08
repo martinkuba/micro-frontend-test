@@ -168,7 +168,8 @@ export default function App() {
   };
 
   const handleConsoleLog = () => {
-    console.log('[shell] Test console.log message');
+    const salt = Math.random().toString(36).substring(2, 10);
+    console.info(`[shell] Test console message (salt: ${salt})`);
   };
 
   return (

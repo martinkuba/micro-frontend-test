@@ -148,7 +148,8 @@ export default function MainContent() {
   };
 
   const handleConsoleLog = () => {
-    console.log('[main-content] Test console.log message');
+    const salt = Math.random().toString(36).substring(2, 10);
+    console.info(`[main-content] Test console message (salt: ${salt})`);
   };
 
   return (

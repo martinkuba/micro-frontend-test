@@ -1,6 +1,8 @@
 import {
   initializeFaro,
   getWebInstrumentations,
+  SessionInstrumentation,
+  ConsoleInstrumentation,
   type Faro,
 } from '@grafana/faro-web-sdk';
 import { TracingInstrumentation } from '@grafana/faro-web-tracing';
@@ -20,20 +22,14 @@ export function initFaro(): Faro {
       environment: 'development',
     },
     instrumentations: [
-      // Load default web instrumentations (console, errors, web vitals, sessions)
-      ...getWebInstrumentations({
-        captureConsole: true,
-      }),
-      // Add tracing instrumentation
-      new TracingInstrumentation(),
+      new SessionInstrumentation(),
+      new ConsoleInstrumentation(),
+      // new TracingInstrumentation(),
     ],
 
     // Enable debug logging to see what Faro is doing (disable in production)
     // isolate: true,
   });
-
-  // Log that Faro has been initialized
-  // console.log('[Faro] Initialized for micro-frontend-shell');
 
   return faro;
 }

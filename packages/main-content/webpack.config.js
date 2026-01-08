@@ -37,7 +37,7 @@ module.exports = {
       shared: {
         react: { singleton: true, requiredVersion: '^18.2.0' },
         'react-dom': { singleton: true, requiredVersion: '^18.2.0' },
-        // Faro SDK is NOT shared - this micro frontend has its own bundle
+        '@grafana/faro-web-sdk': { singleton: true, requiredVersion: '^2.1.0' },
       },
     }),
   ],
